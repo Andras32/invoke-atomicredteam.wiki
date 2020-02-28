@@ -1,10 +1,8 @@
-# Description
-Tools are written and maintained in <BASEPATH>\invoke-atomicredteam\Public. These modules can be used in the execution of an atomic using `IEX (iwr "<link to tool>")` in the Atomic command.
-
-## Invoke-MalDoc
+# Invoke-MalDoc
+## Description
 This tool was written to ease the development of MalDoc Atomics. Instead of creating a new .xlsm or .docm file for each VBA macro, this tool allows you to specify all macro functionality inside the Atomic Command without file dependencies. Invoke-Maldoc does this with powershell [Com objects](https://docs.microsoft.com/en-us/powershell/scripting/samples/creating-.net-and-com-objects--new-object-?view=powershell-7#creating-com-objects-with-new-object).
 
-**EXAMPLE atomic**
+## Example Atomic.yaml
 
 ```
 ---
@@ -62,6 +60,8 @@ atomic_tests:
       if (Test-Path #{jse_path}) { Remove-Item #{jse_path} }
       try { Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Office\#{ms_office_version}\#{ms_product}\Security\' -Name 'AccessVBOM' } catch {}
 ```
+
+## Invoke-MalDoc Details
 
 **Invoke-MalDoc** <macro_code> <office_version> <office_product>
 
